@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>AMZ App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+<div id="app-container">
+
+    <div class="overlay"></div>
+
+    <section id="login-screen" class="screen active">
+        <header class="app-header">
+			<img src="./img/logoamz.png" style="height: 30px;"> 
+		</header>
+
+        <div class="login-card">
+            <h2>Energia ininterrupta</h2>
+            <p class="app-subtitle">para seu negócio</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>E-mail</label>
+                    <input type="email" required placeholder="exemplo@empresa.com">
+                </div>
+
+                <div class="input-group">
+                    <label>Senha</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+
+                <button class="btn btn-primary">ENTRAR</button>
+            </form>
+
+            <div class="social-login-container">
+                <button class="btn-social-icon" onclick="socialLogin('Google')"><i class="fab fa-google"></i></button>
+                <span class="social-divider">ou</span>
+                <button class="btn-social-icon apple-btn" onclick="socialLogin('Apple')"><i class="fab fa-apple"></i></button>
+            </div>
+
+            <div class="login-links">
+                <a href="#" onclick="handleForgotPassword()">Esqueceu a senha?</a>
+                <a href="#" onclick="handleSignUp()">Criar conta</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard-screen" class="screen">
+        <header class="app-header">
+			<h3>Painel <span class="text-gradient">Técnico</span></h3>
+			<i class="fas fa-sync-alt" onclick="updateDashboardValues()" style="cursor: pointer;"></i>
+		</header>
+
+        <div class="graficos-scroll-wrapper">
+            
+            <div class="graficos-section">
+                <div class="graficos-progress-container">
+                    <div class="graficos-progress-bar-label" style="left: 50%; border-color: var(--g-red);">50%</div>
+                    <div class="graficos-progress-bar"><div class="graficos-progress-fill" style="width: 50%; background-color: var(--g-red);"></div></div>
+                    <p class="graficos-label-text">Alternador (gerador)</p>
+                </div>
+                <div class="graficos-progress-container">
+                    <div class="graficos-progress-bar-label" style="left: 25%; border-color: var(--g-blue);">25%</div>
+                    <div class="graficos-progress-bar"><div class="graficos-progress-fill" style="width: 25%; background-color: var(--g-blue);"></div></div>
+                    <p class="graficos-label-text">Bateria de partida</p>
+                </div>
+                <div class="graficos-progress-container">
+                    <div class="graficos-progress-bar-label" style="left: 75%; border-color: var(--g-green);">75%</div>
+                    <div class="graficos-progress-bar"><div class="graficos-progress-fill" style="width: 75%; background-color: var(--g-green);"></div></div>
+                    <p class="graficos-label-text">Nível de carga</p>
+                </div>
+
+                <div class="graficos-gauge-container">
+                    <div class="graficos-gauge">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="graficos-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="graficos-fill" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="141.5" style="stroke: var(--g-yellow);"></circle>
+                        </svg>
+                        <div class="graficos-gauge-text" style="color: var(--g-yellow);">50%</div>
+                        <p class="graficos-gauge-label">Combustível</p>
+                    </div>
+                    <div class="graficos-gauge">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="graficos-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="graficos-fill" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="70.75" style="stroke: var(--g-blue);"></circle>
+                        </svg>
+                        <div class="graficos-gauge-text" style="color: var(--g-blue);">75%</div>
+                        <p class="graficos-gauge-label">Óleo</p>
+                    </div>
+                    <div class="graficos-gauge">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="graficos-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="graficos-fill" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="212.25" style="stroke: var(--g-red);"></circle>
+                        </svg>
+                        <div class="graficos-gauge-text" style="color: var(--g-red);">25%</div>
+                        <p class="graficos-gauge-label">Água</p>
+                    </div>
+                </div>
+
+                <div class="graficos-bar-chart">
+                    <div class="graficos-chart-bar" style="height: 50%;">
+                        <div class="graficos-chart-label">50%</div>
+                        <div class="graficos-chart-fill" style="background-color: var(--g-red);"></div>
+                        <div class="graficos-chart-x-label">Vibração</div>
+                    </div>
+                    <div class="graficos-chart-bar" style="height: 20%;">
+                        <div class="graficos-chart-label">20%</div>
+                        <div class="graficos-chart-fill" style="background-color: var(--g-blue);"></div>
+                        <div class="graficos-chart-x-label">Rolam.</div>
+                    </div>
+                    <div class="graficos-chart-bar" style="height: 70%;">
+                        <div class="graficos-chart-label">70%</div>
+                        <div class="graficos-chart-fill" style="background-color: var(--g-green);"></div>
+                        <div class="graficos-chart-x-label">Correa</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="graficos-section">
+                <div class="graficos-title-btn" style="background-color: var(--g-blue);">MOTOR (Diesel/Gás) <i class="fas fa-chevron-right"></i></div>
+                <div class="graficos-title-btn" style="background-color: var(--g-red);">PAINEL DE CONTROLE <i class="fas fa-chevron-right"></i></div>
+                
+                <div class="graficos-h-progress-container">
+                    <div class="graficos-speech-bubble">Elétrico e cabos</div>
+                    <div class="graficos-progress-bar" style="flex-grow: 1;"><div class="graficos-progress-fill" style="width: 100%; background-color: var(--g-green);"></div></div>
+                    <span style="margin-left: 10px;">100%</span>
+                </div>
+                <div class="graficos-h-progress-container">
+                    <div class="graficos-speech-bubble">Exaustão</div>
+                    <div class="graficos-progress-bar" style="flex-grow: 1;"><div class="graficos-progress-fill" style="width: 50%; background-color: var(--g-red);"></div></div>
+                    <span style="margin-left: 10px;">50%</span>
+                </div>
+            </div>
+
+            <div class="graficos-section">
+                <div class="graficos-text-box blue">
+                    <h3>Regulador (AVR)</h3>
+                    <p>Estabilidade da tensão e resposta à carga.</p>
+                </div>
+                
+                <div class="graficos-pie-chart-container">
+                    <div class="graficos-pie-chart">
+                        <svg viewBox="0 0 150 150">
+                            <circle class="graficos-pie-slice" cx="75" cy="75" r="37.5" stroke-dasharray="117.8 235.6" stroke-dashoffset="0" style="stroke: var(--g-red);"></circle>
+                            <circle class="graficos-pie-slice" cx="75" cy="75" r="37.5" stroke-dasharray="78.5 235.6" stroke-dashoffset="-117.8" style="stroke: var(--g-blue);"></circle>
+                            <circle class="graficos-pie-slice" cx="75" cy="75" r="37.5" stroke-dasharray="39.3 235.6" stroke-dashoffset="-196.3" style="stroke: var(--g-green);"></circle>
+                        </svg>
+                    </div>
+                    <div class="graficos-pie-legend">
+                        <div class="graficos-legend-item"><div class="graficos-legend-color" style="background-color: var(--g-blue);"></div>Filtro Óleo</div>
+                        <div class="graficos-legend-item"><div class="graficos-legend-color" style="background-color: var(--g-green);"></div>Filtro Ar</div>
+                        <div class="graficos-legend-item"><div class="graficos-legend-color" style="background-color: var(--g-red);"></div>Filtro Comb.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height: 100px;"></div>
+        </div>
+    </section>
+
+    <section id="location-screen" class="screen">
+        <header class="app-header"><h3>Localização</h3></header>
+        <div class="map-container">
+            <div class="map-placeholder">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>Mapa Interativo</p>
+                <small>Galpão 4</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="reports-screen" class="screen">
+        <header class="app-header"><h3>Relatórios</h3></header>
+        <div class="card report-card" style="margin: 20px; flex-direction: row; justify-content: space-between;">
+            <div><h4>Inspeção Mensal</h4><small>05/10/2023</small></div>
+            <i class="fas fa-file-pdf" style="font-size: 24px;"></i>
+        </div>
+    </section>
+
+    <section id="chat-screen" class="screen">
+        <header class="app-header"><h3>Suporte</h3></header>
+        <div class="chat-container">
+            <div class="messages"></div>
+            <div class="chat-input">
+                <input placeholder="Digite sua mensagem..." />
+                <button class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <nav id="mainNav" class="bottom-nav hidden">
+        <div class="nav-item active" onclick="showScreen('dashboard-screen',this)">
+            <i class="fas fa-tachometer-alt"></i><span>Painel</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('location-screen',this)">
+            <i class="fas fa-map-marked-alt"></i><span>Local</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('reports-screen',this)">
+            <i class="fas fa-file-alt"></i><span>Relatórios</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('chat-screen',this)">
+            <i class="fas fa-comments"></i><span>Chat</span>
+        </div>
+    </nav>
+
+</div>
+<script src="./js/script.js"></script>
+</body>
+</html>
